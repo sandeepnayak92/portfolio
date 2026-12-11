@@ -1,0 +1,58 @@
+:root{--bg:#f5f7fa;--surface:#fff;--ink:#101828;--muted:#475467;--line:#d9dee7;--accent:#0f766e;--accent-soft:#e0f2f0;--navy:#14213d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.01em}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:14px 6%;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+nav .logo{font:800 1.2rem 'Bricolage Grotesque',sans-serif;text-decoration:none;color:var(--navy);margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--accent)}
+nav .cta{background:var(--navy);color:#fff;padding:8px 16px;border-radius:6px}
+nav .cta:hover{color:#fff;background:var(--accent)}
+section{padding:84px 6%;scroll-margin-top:60px}
+.wrap{max-width:1080px;margin:0 auto}
+h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:36px}
+#hero{background:var(--navy);color:#fff;padding-top:96px}
+#hero h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;margin-bottom:.25em}
+#hero .role{font:600 clamp(1.1rem,2.2vw,1.45rem) 'Bricolage Grotesque',sans-serif;color:#7ddad0;max-width:30ch}
+#hero p.pitch{max-width:64ch;color:#d5dbe8;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:2px solid #7ddad0;color:#fff}
+.btn.solid{background:#7ddad0;color:var(--navy)}
+.btn:hover{background:#fff;color:var(--navy);border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:56px;border-top:1px solid rgba(255,255,255,.25)}
+.stat{padding:22px 20px 0 0}
+.stat b{display:block;font:800 clamp(2rem,4vw,3rem) 'Bricolage Grotesque',sans-serif;color:#fff;line-height:1}
+.stat span{color:#b8c2d6;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
+.card h3{font-size:1.25rem}
+.card .where{color:var(--accent);font-weight:600;font-size:.9rem;margin-bottom:6px}
+.card p{margin:0 0 14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--accent-soft);color:#0b4f4a;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+#about{background:var(--surface)}
+#about .wrap>p{max-width:68ch}
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:36px}
+.values div{border-left:4px solid var(--accent);padding-left:16px}
+.values h3{font-size:1.1rem;margin-bottom:.2em}
+.values p{margin:0;color:var(--muted);font-size:.97rem}
+.skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.skillgrid h3{font-size:1.1rem}
+#career{background:var(--surface)}
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+.job .when{color:var(--muted);font-size:.92rem}
+.job h3{font-size:1.25rem;margin-bottom:.1em}
+.job .co{color:var(--accent);font-weight:600;margin-bottom:10px}
+.job ul{margin:0;padding-left:20px;color:var(--muted)}
+.job li{margin-bottom:6px}
+.credgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+#contact{background:var(--navy);color:#fff;text-align:center}
+#contact .lead{color:#d5dbe8;margin-left:auto;margin-right:auto}
+#contact .btns{justify-content:center}
+footer{background:#0c1629;color:#9aa6bd;text-align:center;padding:22px 6%;font-size:.9rem}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:6px}section{padding:60px 6%}nav{gap:14px}}
