@@ -1,135 +1,1355 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sandeep Kumar Nayak - Product Manager | Supply Chain & Fulfillment Automation</title>
-<meta name="description" content="Product Manager with 3 years at Amazon building internal automation platforms for North America fulfillment network expansion.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandeep Kumar Nayak - Product Manager | Supply Chain & Fulfillment Automation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0a192f;
+      --navy-2:  #112240;
+      --navy-3:  #1d3461;
+      --teal:    #00c2a8;
+      --teal-lt: #64ffda;
+      --white:   #e6f1ff;
+      --slate:   #8892b0;
+      --light:   #ccd6f6;
+      --bg:      #f7f8fc;
+      --card:    #ffffff;
+      --border:  #e2e8f0;
+      --text:    #1a202c;
+      --muted:   #64748b;
+      --radius:  12px;
+      --shadow:  0 4px 24px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 40px rgba(0,0,0,0.14);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      background: rgba(10, 25, 47, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(100,255,218,0.08);
+      transition: all 0.3s;
+    }
+    nav.scrolled { background: rgba(10,25,47,0.98); }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--teal-lt);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--slate);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal-lt); }
+    .nav-cta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--teal-lt);
+      border: 1px solid var(--teal-lt);
+      padding: 0.45rem 1.1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-cta:hover { background: rgba(100,255,218,0.1); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a192f 0%, #112240 60%, #0d2137 100%);
+      display: flex;
+      align-items: center;
+      padding: 120px 10% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0,194,168,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(29,52,97,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--teal-lt);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--teal-lt);
+    }
+    h1.hero-name {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.35s forwards;
+    }
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      font-weight: 400;
+      color: var(--slate);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.5s forwards;
+    }
+    .hero-title strong {
+      color: var(--light);
+      font-weight: 600;
+    }
+    .hero-positioning {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 400;
+      color: var(--light);
+      line-height: 1.7;
+      max-width: 640px;
+      border-left: 2px solid var(--teal);
+      padding-left: 1.2rem;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.65s forwards;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.8s forwards;
+    }
+    .hero-badge {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--teal-lt);
+      background: rgba(100,255,218,0.06);
+      border: 1px solid rgba(100,255,218,0.18);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.95s forwards;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--teal);
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover { background: var(--teal-lt); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,194,168,0.3); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--light);
+      border: 1px solid rgba(204,214,246,0.3);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--teal-lt); color: var(--teal-lt); transform: translateY(-1px); }
+
+    .hero-stats {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      opacity: 0;
+      animation: fadeLeft 0.8s ease 1.1s forwards;
+    }
+    .hero-stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(100,255,218,0.1);
+      border-radius: 10px;
+      padding: 1.2rem 1.6rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--teal-lt);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .hero-stat-label {
+      font-size: 0.7rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 96px 10%; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ─── WINS ─── */
+    #wins { background: var(--navy); }
+    #wins .section-label { color: var(--teal-lt); }
+    #wins .section-title { color: var(--white); }
+    #wins .section-sub { color: var(--slate); }
+    #wins .divider { background: linear-gradient(90deg, var(--teal-lt), transparent); }
+    .wins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .win-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(100,255,218,0.1);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .win-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-lt));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .win-card:hover { border-color: rgba(100,255,218,0.25); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .win-card:hover::before { opacity: 1; }
+    .win-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(0,194,168,0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.4rem;
+      font-size: 1.3rem;
+    }
+    .win-domain {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+    .win-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .win-desc {
+      font-size: 0.87rem;
+      color: var(--slate);
+      line-height: 1.7;
+      margin-bottom: 1.4rem;
+    }
+    .win-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .metric-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal-lt);
+      background: rgba(100,255,218,0.07);
+      border: 1px solid rgba(100,255,218,0.15);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      font-size: 0.97rem;
+      color: #374151;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--navy); font-weight: 600; }
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.25s;
+      box-shadow: var(--shadow);
+    }
+    .pillar:hover { border-color: var(--teal); transform: translateX(4px); box-shadow: var(--shadow-hover); }
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, rgba(0,194,168,0.12), rgba(0,194,168,0.04));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,194,168,0.15);
+    }
+    .pillar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .pillar-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills { background: #fff; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-category {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      transition: all 0.25s;
+    }
+    .skill-category:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); }
+    .skill-category-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #374151;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--teal); color: var(--teal); background: rgba(0,194,168,0.04); }
+
+    /* ─── CAREER ─── */
+    #career { background: var(--bg); }
+    .timeline {
+      position: relative;
+      max-width: 800px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--teal), var(--navy-3), transparent);
+    }
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 4px rgba(0,194,168,0.1);
+    }
+    .timeline-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.8rem;
+      flex: 1;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+    }
+    .timeline-content:hover { border-color: var(--teal); box-shadow: var(--shadow-hover); }
+    .timeline-company {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .timeline-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-period {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+    .timeline-highlights {
+      font-size: 0.85rem;
+      color: #374151;
+      line-height: 1.7;
+    }
+    .timeline-highlights li {
+      margin-bottom: 0.3rem;
+      margin-left: 1rem;
+    }
+
+    /* ─── EDUCATION & CREDENTIALS ─── */
+    #credentials { background: var(--navy); }
+    #credentials .section-label { color: var(--teal-lt); }
+    #credentials .section-title { color: var(--white); }
+    #credentials .section-sub { color: var(--slate); }
+    #credentials .divider { background: linear-gradient(90deg, var(--teal-lt), transparent); }
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .cred-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(100,255,218,0.1);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      transition: all 0.25s;
+    }
+    .cred-card:hover { border-color: rgba(100,255,218,0.3); transform: translateY(-2px); }
+    .cred-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .cred-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .cred-subtitle {
+      font-size: 0.82rem;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+    .cred-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--teal-lt);
+      background: rgba(100,255,218,0.08);
+      border: 1px solid rgba(100,255,218,0.15);
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg); text-align: center; }
+    .contact-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .contact-inner .section-title { color: var(--navy); }
+    .contact-tagline {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .contact-link.linkedin {
+      background: var(--navy);
+      color: var(--teal-lt);
+      border: 1px solid rgba(100,255,218,0.2);
+    }
+    .contact-link.linkedin:hover { background: var(--navy-2); border-color: var(--teal-lt); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,25,47,0.25); }
+    .contact-link.email {
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .contact-link.email:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .global-exposure {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 2rem;
+      display: inline-block;
+    }
+    .global-exposure p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .global-exposure strong {
+      font-size: 0.85rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .flag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+    .flag-pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #374151;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--navy);
+      color: var(--slate);
+      text-align: center;
+      padding: 1.8rem;
+      font-size: 0.8rem;
+      border-top: 1px solid rgba(100,255,218,0.06);
+    }
+    footer a { color: var(--teal-lt); text-decoration: none; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translate(20px, -50%); }
+      to   { opacity: 1; transform: translate(0, -50%); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-stats { display: none; }
+      #hero { padding: 100px 6% 80px; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 72px 6%; }
+      nav { padding: 0 6%; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .wins-grid { grid-template-columns: 1fr; }
+      .creds-grid { grid-template-columns: 1fr 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .creds-grid { grid-template-columns: 1fr; }
+      h1.hero-name { font-size: 2.4rem; }
+    }
+
+    /* ─── MOBILE NAV TOGGLE ─── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal-lt);
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-cta { display: none; }
+    }
+  </style>
 </head>
 <body>
-<nav>
-  <a href="#hero" class="logo">SN</a>
-  <a href="#wins">Impact</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#career">Career</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
-  <a class="cta" href="mailto:sandeepnayak92@gmail.com">Get in touch</a>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SB</a>
+  <ul class="nav-links">
+    <li><a href="#wins">Impact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:beharasirisha2009@gmail.com" class="nav-cta">Get in Touch</a>
+  <div class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
 </nav>
 
-<section id="hero"><div class="wrap">
-   <div class="hero-tag">Program Manager (Associate Product Manager) · Ex- Amazon</div>
-  <h1>Sandeep Kumar Nayak</h1>
-  <div class="role">Customer adoption driven growth Product Manager · Supply Chain & logistics · Growth, CRM & Internal SaaS Platforms</div>
-  <p class="pitch">For three years at Amazon I owned internal SaaS automation products that support fulfillment network expansion across North America. I turn user feedback and funnel data into testable hypotheses, ship on time, and measure the result in adoption, cost, and quality.</p>
-  <div class="btns"><a class="btn solid" href="#wins">See my impact</a><a class="btn" href="https://linkedin.com/in/sandeep-nayak">LinkedIn profile</a></div>
-  <div class="stats">
-    <div class="stat"><b>$72.5M</b><span>Delivery cost reduction</span></div>
-    <div class="stat"><b>23% to 7%</b><span>Suboptimal network connectivity</span></div>
-    <div class="stat"><b>47 to ~200</b><span>Daily active users</span></div>
-    <div class="stat"><b>95%</b><span>End-user adoption by 2026</span></div>
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Program Manager (Associate Product Manager) · Ex- Amazon</div>
+    <h1 class="hero-name">Sandeep Kumar Nayak</h1>
+    <p class="hero-title">
+      <strong>Customer adoption driven growth Product Manager · Supply Chain & logistics · Growth, CRM & Internal SaaS Platforms</strong>
+    </p>
+    <p class="hero-positioning">
+      I'm an AI/ML full-stack product manager - I take products from data science and model design through UX,
+      GTM, and org-scale rollout, not just the roadmap in between. As Lead Product Manager at Nike, I own
+      Controlled Allocation (CA) and Dynamic Market Allocation (DMA) - the ML-driven systems that decide how
+      inventory gets allocated across EMEA, North America, Australia, New Zealand, South Africa, and China.
+      Before Nike, I built GenAI and LLM-powered CRM automation at Walmart - from AI-driven segment
+      auto-creation to a GenAI creative engine reaching 400M+ customers - and shipped a $100M+ pharmacy
+      authorization platform and ML promise engines serving 75K+ sellers across the US, Canada, and Latin
+      America. I operate where product strategy, machine learning, and org-scale execution meet - and where
+      I can grow the PMs around me.
+    </p>
+    <div class="hero-badges">
+      <span class="hero-badge">Platform & Growth PM</span>
+      <span class="hero-badge">IMT Hyderabad · MBA</span>
+      <span class="hero-badge">ITER Bhubaneswar · B.Tech</span>
+      <span class="hero-badge">2+ Years Experience</span>
+      <span class="hero-badge">4 Global Markets</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#wins" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+        See My Impact
+      </a>
+      <a href="https://www.linkedin.com/in/sirisha-behara" target="_blank" rel="noopener" class="btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
   </div>
-</div></section>
 
-<section id="wins"><div class="wrap">
-  <h2>Biggest product wins</h2>
-  <p class="lead">Six pieces of work where I changed how a network, a platform, or a team operates.</p>
-  <div class="cards">
-    <article class="card"><div class="where">Amazon, North America GTS</div><h3>Networkwide delivery cost reduction</h3>
-      <p>Analyzed past operating models and found suboptimal network connectivity as the root cause of higher delivery cost, which earned the Dive Deep award from the Director of NA GTS. I defined the ETL logic changes to reduce it and added a telemetry flag to catch future deviations.</p>
-      <ul class="chips"><li>$72.5M cost reduction</li><li>23% to 7% suboptimal connectivity</li><li>Dive Deep award</li></ul></article>
-    <article class="card"><div class="where">Amazon, Network automation</div><h3>Network connectivity deployment automation</h3>
-      <p>Built the roadmap and defined the parameters, limitations, risks, and dependencies for automated network connectivity deployment, then expanded it to partner programs.</p>
-      <ul class="chips"><li>7+ programs</li><li>47 to ~200 daily users</li><li>70% less manual effort</li></ul></article>
-    <article class="card"><div class="where">Amazon, Change management</div><h3>Intake platform redesign driven by user feedback</h3>
-      <p>Analyzed 250+ pieces of end-user feedback, ran A/B tests, and used funnel data to ship 4 feature enhancements for the redesigned change management intake platform.</p>
-      <ul class="chips"><li>Adoption 63% (2024) to 95% (2026)</li><li>~210 hrs/quarter saved</li><li>37% fewer workflow failures</li></ul></article>
-    <article class="card"><div class="where">Amazon, Data quality and telemetry</div><h3>Telemetry and reporting platform</h3>
-      <p>Led a telemetry platform that tracks success rate, failure rate, adoption, and dataset latency for each automation module, feeding WBR and QBR reviews for leadership. Wrote the SQL to find critical dataset lags and set up proactive outage notifications.</p>
-      <ul class="chips"><li>DPMO ~18K to ~2.3K</li><li>+32% adoption</li><li>27% fewer CI/CD pipeline failures</li></ul></article>
-    <article class="card"><div class="where">Amazon, API-first integration</div><h3>API integration and legacy migration</h3>
-      <p>Wrote BRDs, PRDs, and acceptance criteria for a REST API-first integration, onboarding 20+ use cases across 7 categories and handling 1.3K+ change requests a month across 3 programs. Led the migration off legacy configuration workflows.</p>
-      <ul class="chips"><li>15 legacy endpoints retired</li><li>+47% feature adoption</li><li>30% less manual workflow</li></ul></article>
-    <article class="card"><div class="where">Amazon, Gen AI</div><h3>Gen AI troubleshooting assistant</h3>
-      <p>Led the enhancement of a troubleshooting module to onboard 3 frequent network troubleshooting use cases on an Amazon Bedrock workflow, with a rollout plan and training schedule for adoption.</p>
-      <ul class="chips"><li>+46% adoption</li><li>17% less manual effort</li><li>Amazon Bedrock</li></ul></article>
+  <!-- Floating stats (desktop) -->
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">$100M+</div>
+      <div class="hero-stat-label">Platform GMV</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">75K+</div>
+      <div class="hero-stat-label">Sellers Enabled</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$37.5M</div>
+      <div class="hero-stat-label">GMV Impact</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">400M+</div>
+      <div class="hero-stat-label">Customers Reached via AI/ML</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">11</div>
+      <div class="hero-stat-label">Global Markets</div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="about"><div class="wrap">
-  <h2>About me</h2>
-  <p>I started in electrical engineering, running power utility projects worth up to 72 Crores, then moved into operations and product through an MBA and into Amazon's Global Transportation Services team. That background shows in how I work: I define requirements precisely, plan around dependencies, and track results against agreed metrics.</p>
-  <p>My products are internal tools used by operations teams, so every roadmap decision starts with voice of customer and is checked against adoption, failure rate, and cost. I am looking for Product Manager and Technical Program Manager roles in supply chain, logistics, or data platforms.</p>
-  <div class="values">
-    <div><h3>Hypothesis-driven</h3><p>I convert feedback and funnel data into testable bets, then run A/B tests before scaling.</p></div>
-    <div><h3>Customer-first</h3><p>Workshops, feedback analysis, and UAT with business users shape what gets built.</p></div>
-    <div><h3>Technically fluent</h3><p>I write API-first requirements, SQL checks, and telemetry specs that engineers can build from.</p></div>
-    <div><h3>Delivery discipline</h3><p>Agile cadence, clear acceptance criteria, and release readiness reviews keep launches predictable.</p></div>
+<!-- ─── PRODUCT WINS ─── -->
+<section id="wins">
+  <div class="section-label">Product Impact</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Biggest Product Wins</h2>
+  <p class="section-sub">Six areas where I moved the needle at scale. Not just shipping a feature, but changing the trajectory of a business.</p>
+
+  <div class="wins-grid">
+
+    <div class="win-card reveal">
+      <div class="win-icon">🌐</div>
+      <div class="win-domain">Supply Chain · Machine Learning · Global Allocation · Nike</div>
+      <div class="win-title">Controlled Allocation & Dynamic Market Allocation: ML-Driven Inventory Allocation at Global Scale</div>
+      <p class="win-desc">
+        Leading product for Nike's Controlled Allocation (CA) and Dynamic Market Allocation (DMA) systems - a product leadership role in the supply chain space with deep machine learning expertise at its core. These are the ML-backed engines that decide how inventory gets allocated across EMEA, North America, Australia, New Zealand, South Africa, and China, balancing demand signals, supply constraints, and market-level business rules at global scale. Alongside the platform work, I mentor junior PMs on the team, carrying forward the same leadership approach I built as Senior PM at Walmart.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">6 Global Regions</span>
+        <span class="metric-chip">ML-Driven Allocation</span>
+        <span class="metric-chip">Controlled Allocation (CA)</span>
+        <span class="metric-chip">Dynamic Market Allocation (DMA)</span>
+        <span class="metric-chip">Global SCM Leadership</span>
+        <span class="metric-chip">PM Mentorship</span>
+      </div>
+    </div>
+
+    <div class="win-card reveal">
+      <div class="win-icon">💊</div>
+      <div class="win-domain">Healthcare Tech · Internal SaaS</div>
+      <div class="win-title">Walmart Pharmacy Authorization Platform, Built from Zero</div>
+      <p class="win-desc">
+        Walmart had no in-house pharmacy authorization system, so I built one. Backend, UI, workflow logic - all of it. I worked directly with pharmacists and patient care teams across the US to get the design right before we scaled. Once the foundation was solid, we launched PetRx on e-commerce so customers could order pet meds online. The E-Transcription work came out of this too. It was the first of its kind in pharmacy, cut manual transcription effort by 70%, and dropped processing errors by 35%. I also built a real-time KPI analytics dashboard with the data engineering team so prioritization decisions stayed data-driven, not anecdotal.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">$100M+ GMV</span>
+        <span class="metric-chip">20% YoY Growth</span>
+        <span class="metric-chip">70% Manual Reduction</span>
+        <span class="metric-chip">35% Fewer Processing Errors</span>
+        <span class="metric-chip">23% Faster Approvals</span>
+        <span class="metric-chip">15% Fewer Cancellations</span>
+        <span class="metric-chip">NPS +12pts</span>
+        <span class="metric-chip">15+ Features Launched</span>
+      </div>
+    </div>
+
+    <div class="win-card reveal">
+      <div class="win-icon">🏪</div>
+      <div class="win-domain">Marketplace Platform · ML Systems</div>
+      <div class="win-title">Promise & Sourcing Engine: ML-Powered, Multi-Market</div>
+      <p class="win-desc">
+        The promise and sourcing logic across US, Canada, and Mexico was fragmented. I consolidated it into one platform, then built an ML-based promise time engine on top of it, closing 50% of the gap between actual and promised delivery SLA for a 3.5% GMV lift. We also ran anomaly detection on shipping prices, which flagged and delisted 613K+ bad offers in a 3-week cross-functional war room, cutting cart abandonment 20% and protecting $30M in GMV. Unifying promise logic for 1P and 3P sellers and simplifying shipping settings added another 10% GMV uplift. Separately, getting Weekend and Next-Day Delivery live for 75K+ sellers drove $20M in incremental annualized GMV and moved conversion by 7bps, which at Walmart's scale is not a small number.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">$30M GMV Protected</span>
+        <span class="metric-chip">$20M Incremental GMV</span>
+        <span class="metric-chip">3.5% GMV Lift (ML Engine)</span>
+        <span class="metric-chip">10% GMV Uplift (Unified Logic)</span>
+        <span class="metric-chip">20% Cart Abandonment Drop</span>
+        <span class="metric-chip">75K+ Sellers Enabled</span>
+        <span class="metric-chip">7bps Conversion Gain</span>
+        <span class="metric-chip">12% Seller Growth</span>
+      </div>
+    </div>
+
+    <div class="win-card reveal">
+      <div class="win-icon">🤖</div>
+      <div class="win-domain">GenAI / LLM Integration · Enterprise CRM · Walmart & Sam's Club</div>
+      <div class="win-title">AI/ML CRM Automation at Enterprise Scale: LLMs, GenAI Creative, and Self-Serve Segmentation</div>
+      <p class="win-desc">
+        Defined product vision and led end-to-end AI/ML CRM automation strategy for Walmart US, Sam's Club, and three international markets, integrating third-party LLM tools and internal GenAI models for 50% faster campaign targeting. Led product discovery and roadmapping for an AI-driven facet and segment auto-creation platform, cutting campaign setup turnaround by 95% and putting self-serve in the hands of 200+ marketers. Led a cross-functional team of 12 (data science, engineering, marketing ops) to automate segmentation beyond RFM via a DS model, lifting CLTV 2.5% across a 10Mn+ customer base. Owned AI optimization for CRM campaign assignment and GenAI-powered creative generation, cutting creative production time 40% and improving click-through rates across a ~400Mn+ customer base.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">50% Faster Campaign Targeting (LLM)</span>
+        <span class="metric-chip">95% Setup TAT Reduction</span>
+        <span class="metric-chip">200+ Self-Serve Marketers</span>
+        <span class="metric-chip">2.5% CLTV Lift (10Mn+ Customers)</span>
+        <span class="metric-chip">40% Faster GenAI Creative</span>
+        <span class="metric-chip">~400Mn+ Customer Base</span>
+      </div>
+    </div>
+
+    <div class="win-card reveal">
+      <div class="win-icon">🌎</div>
+      <div class="win-domain">CRM · AI · International Growth</div>
+      <div class="win-title">Walmart CRM for Mexico & Chile: AI-Powered Growth Stack</div>
+      <p class="win-desc">
+        Two new markets, very little CRM infrastructure to start with. I scoped and built the stack from scratch for Walmart Mexico and Chile, including GC360, a full-stack CRM platform for Chile I took from zero to production, tracking $5M/year in GMV. Smart Serve took segment creation from days to near-instant (95% TAT reduction). The AI chatbot helps marketers figure out which campaigns map to which customer segments, tracking at $7.5M in annual GMV lift. I also drove discovery and A/B experimentation on a one-click, auto-predicted basket feature in Chile, landing an 18.7% app GMV lift and a 22% improvement in repeat purchase rate. I wrote a white paper along the way making the case that standard RFM leaves too much value on the table.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">$7.5M / Year GMV Lift</span>
+        <span class="metric-chip">GC360: $5M/Yr, Zero-to-Prod</span>
+        <span class="metric-chip">95% TAT Reduction</span>
+        <span class="metric-chip">18.7% App GMV Lift</span>
+        <span class="metric-chip">22% Repeat Purchase Lift</span>
+        <span class="metric-chip">2.5% CLTV Improvement</span>
+        <span class="metric-chip">AI Chatbot Launched</span>
+        <span class="metric-chip">Chile + Mexico Markets</span>
+      </div>
+    </div>
+
+    <div class="win-card reveal">
+      <div class="win-icon">📦</div>
+      <div class="win-domain">Category P&L · Private Labels · Pricing</div>
+      <div class="win-title">Flipkart Category: INR 2000 Cr P&L & Private Label Launch</div>
+      <p class="win-desc">
+        Ran the P&L for a category doing INR 2000+ Cr, managing a team of 7 analysts and contractors. The growth came from a mix of things: pricing discipline, UX improvements, and getting the assortment right based on what customers actually wanted rather than what was easy to source. A dynamic pricing and personalized campaign framework built on cohort analysis and ML-driven pricing insights lifted conversion 8%, while a geo-SKU selection algorithm built on supply-demand density mapping cut out-of-stock rate by 10%. For private labels, I went through 10K+ reviews to understand the gaps, then launched 4 premium appliances. On the seller side, I built an ML-based model that predicted which sellers were about to have a problem so we could reach out first. It cut contacts by 18% and won the Aha Award.
+      </p>
+      <div class="win-metrics">
+        <span class="metric-chip">INR 2000+ Cr Category</span>
+        <span class="metric-chip">50% YoY Bottom Line Growth</span>
+        <span class="metric-chip">₹500 Cr Revenue Increase</span>
+        <span class="metric-chip">8% Conversion Lift (ML Pricing)</span>
+        <span class="metric-chip">10% OOS Reduction</span>
+        <span class="metric-chip">18% Contact Reduction</span>
+        <span class="metric-chip">27% Seller Uplift</span>
+        <span class="metric-chip">Aha Award Winner</span>
+      </div>
+    </div>
+
   </div>
-</div></section>
+</section>
 
-<section id="skills"><div class="wrap">
-  <h2>Skills and expertise</h2>
-  <p class="lead">Product, data, and delivery tools I use in my work.</p>
-  <div class="skillgrid">
-    <div><h3>Product management</h3><ul class="chips"><li>Roadmapping</li><li>RICE</li><li>MoSCoW</li><li>User stories</li><li>BRD / PRD</li><li>KPI / OKR tracking</li><li>Prototyping</li><li>UAT</li></ul></div>
-    <div><h3>Data and analytics</h3><ul class="chips"><li>MySQL</li><li>Python</li><li>KQL</li><li>MS Excel</li><li>Power BI</li><li>A/B testing</li><li>Funnel analysis</li><li>WBR / QBR reporting</li></ul></div>
-    <div><h3>Delivery and tools</h3><ul class="chips"><li>Agile / Scrum</li><li>JIRA</li><li>MS Project</li><li>Asana</li><li>Figma</li><li>Visio</li><li>Release management</li><li>Risk mitigation</li></ul></div>
-    <div><h3>AI</h3><ul class="chips"><li>Amazon Bedrock</li><li>Gen AI workflows</li><li>AI-assisted requirements</li><li>ChatPRD</li></ul></div>
-    <div><h3>Domain</h3><ul class="chips"><li>Fulfillment network expansion</li><li>Transportation and delivery cost</li><li>Internal SaaS automation</li><li>Power utility projects</li></ul></div>
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-label">Philosophy & Approach</div>
+  <div class="divider"></div>
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        My path into product wasn't direct. I started as an engineer at Applied Materials, working on semiconductor tooling for Intel and TSMC, then did my MBA at IIM Bangalore, spent time owning category P&L at Flipkart, and built AI/ML-powered CRM and pharmacy platforms at Walmart Global Tech - including GenAI and LLM integration, prompt engineering, and DS-model-driven personalization at scale. In July 2026, I stepped into a Lead Product Manager role at Nike, taking on product leadership for global supply chain allocation with machine learning at its core. I think of myself as an <strong>AI/ML full-stack product manager</strong>: I can go as deep into a model design or prompt strategy conversation as I can into a GTM plan or a P&L review, and that range is what lets me own a product end to end instead of handing pieces of it off.
+      </p>
+      <p>
+        My approach to product is rooted in <strong>systems thinking</strong>. I don't optimise features. I look for the lever that changes how an entire system behaves. At Nike, that means treating Controlled Allocation and Dynamic Market Allocation as one ML-driven system spanning six global regions, not a patchwork of market-by-market rules. At Walmart Marketplace, it meant unifying fragmented promise and sourcing logic across three countries into a single ML-driven engine. In pharmacy, it meant building the authorization infrastructure from scratch so every downstream UX improvement had a reliable foundation.
+      </p>
+      <p>
+        Good product decisions need two things: a real understanding of the user, and a clear line to the business outcome. On the user side, I've run 30+ qualitative sessions, gone through 70L+ behavioral data points, and sat in on actual pharmacy workflow reviews. On the commercial side, I've owned P&Ls and I won't prioritize something that can't be tied to a metric. The two have to work together.
+      </p>
+      <p>
+        Looking for <strong>Principal, Group Product Manager (GPM), or Director-level roles</strong> where I'm setting direction across a portfolio, mentoring and growing junior PMs (something I've made a standing part of my role at both Nike and Walmart), and working closely with leadership on what the business should actually be building. Not just executing someone else's roadmap.
+      </p>
+    </div>
+
+    <div class="about-pillars reveal">
+      <div class="pillar">
+        <div class="pillar-icon">🎯</div>
+        <div>
+          <div class="pillar-title">Platform Thinking</div>
+          <div class="pillar-desc">I build for scale from day one, designing systems that serve teams and markets beyond the immediate launch, not just shipping point solutions.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📊</div>
+        <div>
+          <div class="pillar-title">Data-Driven Rigor</div>
+          <div class="pillar-desc">Every product decision is grounded in metrics. I've built analytics dashboards, run A/B tests, and done the segmentation modelling myself when the team needed it.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌐</div>
+        <div>
+          <div class="pillar-title">Cross-Functional & Global</div>
+          <div class="pillar-desc">Shipped complex products with teams spread across India, US, Canada, Mexico, and Chile. Getting everyone aligned across timezones and org structures is genuinely just part of the job now.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🔬</div>
+        <div>
+          <div class="pillar-title">Customer Obsession</div>
+          <div class="pillar-desc">I won't write a requirement until I understand why the user does what they do. That means sitting in on pharmacy workflows, running focus groups, and going deep into behavioral data.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💡</div>
+        <div>
+          <div class="pillar-title">First-Principles Approach</div>
+          <div class="pillar-desc">Engineering school taught me to find root causes. Business school taught me to think about margins. Together, they make it hard for me to accept a shortcut I can't actually justify.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🧑‍🏫</div>
+        <div>
+          <div class="pillar-title">Mentorship & Talent Development</div>
+          <div class="pillar-desc">I mentor junior PMs as a standing part of my role, at Nike today and previously as Senior PM at Walmart, because scaling a product org means scaling the people on it, not just the roadmap.</div>
+        </div>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="career"><div class="wrap">
-  <h2>Professional timeline</h2>
-  <p class="lead">From power utility projects to product ownership of automation platforms at Amazon.</p>
-  <div class="job"><div class="when">Jun 2023 to Jun 2026<br>Hyderabad</div><div>
-    <h3>Program Manager I (Associate Product Manager)</h3><div class="co">Amazon India Development Center</div>
-    <ul><li>Owned the end-to-end product lifecycle for internal data and service products supporting North America fulfillment network expansion</li>
-    <li>Raised feature release readiness by 13%, cut rollback rate by 17%, and saved 134 hours of rework per quarter</li>
-    <li>Integrated REST APIs, retired 15 legacy endpoints, and lifted feature adoption by 47%</li>
-    <li>Grew user adoption from 63% to 95% and cut data quality DPMO from ~18K to ~2.3K</li>
-    <li>Delivered an Amazon Bedrock troubleshooting module with 46% higher adoption</li>
-    <li>Reduced total package delivery cost by $72.5M and received the Dive Deep award</li></ul></div></div>
-  <div class="job"><div class="when">Sep 2017 to Apr 2018</div><div>
-    <h3>Engineer, Substation (Project Lead)</h3><div class="co">Transrail Lighting Limited</div>
-    <ul><li>Led execution roadmap, scheduling, and tracking for a power utility project of about 72 Crores, delivered to SLA</li>
-    <li>Implemented 4 process improvement initiatives for operating cost reduction with stakeholders and the end client</li></ul></div></div>
-  <div class="job"><div class="when">Aug 2016 to May 2017</div><div>
-    <h3>Field Engineer (Electrical)</h3><div class="co">XEAM Ventures Private Limited</div>
-    <ul><li>Led a cross-functional execution team and vendor management for six 33/11 KV substations under the ODSSP project, worth about 38 Crores</li></ul></div></div>
-  <div class="job"><div class="when">Aug 2014 to Jun 2016</div><div>
-    <h3>Site Engineer (Electrical)</h3><div class="co">Key Stone Solutions</div>
-    <ul><li>Monitored execution compliance as a process analyst on 2 power utility projects under ODSSP, worth about 15 Crores</li></ul></div></div>
-</div></section>
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Skills & Domain Expertise</h2>
+  <p class="section-sub">Breadth across the full PM stack: strategy, execution, data, and leadership.</p>
 
-<section id="credentials"><div class="wrap">
-  <h2>Credentials</h2>
-  <p class="lead">Education, certifications, and recognition.</p>
-  <div class="credgrid">
-    <div class="card"><h3>PGDM, Marketing and Operations</h3><p>Institute of Management Technology, Hyderabad, 2018 to 2020</p></div>
-    <div class="card"><h3>B.Tech, Electrical Engineering</h3><p>Institute of Technical Education and Research, S'O'A University, 2008 to 2012</p></div>
-    <div class="card"><h3>Product and agile certifications</h3><p>Certified Scrum Master (CSM) and Certified Scrum Product Owner (CSPO), Scrum Alliance</p></div>
-    <div class="card"><h3>Analytics and quality</h3><p>Microsoft Power BI Data Analyst Associate and Lean Six Sigma Green Belt (KPMG)</p></div>
-    <div class="card"><h3>Dive Deep award</h3><p>Presented by the Director of NA GTS for the root-cause analysis behind the $72.5M delivery cost reduction</p></div>
+  <div class="skills-grid reveal">
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🗺️</span> Product Strategy
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Product Roadmapping</span>
+        <span class="skill-tag">OKR Ownership</span>
+        <span class="skill-tag">GTM Strategy</span>
+        <span class="skill-tag">Market Sizing</span>
+        <span class="skill-tag">Competitive Intelligence</span>
+        <span class="skill-tag">PRD Documentation</span>
+        <span class="skill-tag">0→1 Launch</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>📈</span> Growth & CRM
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">CRM Strategy</span>
+        <span class="skill-tag">Customer Segmentation</span>
+        <span class="skill-tag">RFM Modelling</span>
+        <span class="skill-tag">Funnel Optimization</span>
+        <span class="skill-tag">Personalization</span>
+        <span class="skill-tag">Lifecycle Marketing</span>
+        <span class="skill-tag">CLTV Optimization</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🤖</span> AI & ML Products
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">AI Product Management</span>
+        <span class="skill-tag">GenAI / LLM Integration</span>
+        <span class="skill-tag">Prompt Engineering</span>
+        <span class="skill-tag">ML-Powered Personalization</span>
+        <span class="skill-tag">AI Campaign Optimisation</span>
+        <span class="skill-tag">CRM Automation via AI</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">Anomaly Detection</span>
+        <span class="skill-tag">Predictive Modelling</span>
+        <span class="skill-tag">Demand Forecasting</span>
+        <span class="skill-tag">Analytics Dashboards</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>📦</span> Supply Chain & Allocation
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Controlled Allocation (CA)</span>
+        <span class="skill-tag">Dynamic Market Allocation (DMA)</span>
+        <span class="skill-tag">Inventory Allocation Strategy</span>
+        <span class="skill-tag">Demand-Supply Balancing</span>
+        <span class="skill-tag">ML-Driven Allocation Engines</span>
+        <span class="skill-tag">Global SCM Operations</span>
+        <span class="skill-tag">Allocation Rules & Constraints</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🏬</span> Domain Expertise
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">E-commerce Platforms</span>
+        <span class="skill-tag">Marketplace & Seller</span>
+        <span class="skill-tag">Healthcare / Pharmacy</span>
+        <span class="skill-tag">Fulfilment & Logistics</span>
+        <span class="skill-tag">Category Management</span>
+        <span class="skill-tag">P&L Ownership</span>
+        <span class="skill-tag">Private Labels</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🛠️</span> Tools & Execution
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+        <span class="skill-tag">Customer Journey Mapping</span>
+        <span class="skill-tag">User Research</span>
+        <span class="skill-tag">Marketing Tech</span>
+        <span class="skill-tag">Push / Email / WhatsApp</span>
+        <span class="skill-tag">Cross-border Products</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🧰</span> Tools & Platforms
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">JIRA</span>
+        <span class="skill-tag">Confluence</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">Looker</span>
+        <span class="skill-tag">Salesforce CRM</span>
+        <span class="skill-tag">Braze</span>
+        <span class="skill-tag">Acoustic</span>
+        <span class="skill-tag">Google Analytics</span>
+        <span class="skill-tag">Adobe Analytics</span>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="skill-category-title">
+        <span>🌐</span> Global Markets
+      </div>
+      <div class="skill-tags">
+        <span class="skill-tag">North America</span>
+        <span class="skill-tag">EMEA</span>
+        <span class="skill-tag">Australia & New Zealand</span>
+        <span class="skill-tag">South Africa</span>
+        <span class="skill-tag">China</span>
+        <span class="skill-tag">LATAM (Mexico · Chile)</span>
+        <span class="skill-tag">India</span>
+      </div>
+    </div>
   </div>
-</div></section>
+</section>
+
+<!-- ─── CAREER ─── -->
+<section id="career">
+  <div class="section-label">Career Journey</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Professional Timeline</h2>
+  <p class="section-sub">From semiconductor engineering to leading product at Nike and one of the world's largest retailers. Twelve years of compounding craft.</p>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🌐</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Nike</div>
+        <div class="timeline-role">Lead Product Manager - Controlled Allocation & Dynamic Market Allocation</div>
+        <div class="timeline-period">Jul 2026 – Present · Bangalore</div>
+        <ul class="timeline-highlights">
+          <li>Product leadership role in the Supply Chain Management (SCM) space with deep Machine Learning expertise at its core</li>
+          <li>Lead Product Manager for Controlled Allocation (CA) and Dynamic Market Allocation (DMA) across EMEA, North America, Australia, New Zealand, South Africa, and China</li>
+          <li>Own the ML-driven allocation logic that balances demand, supply, and market-level constraints at global scale</li>
+          <li>Mentoring junior PMs on the team as part of building out the product org</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🛒</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Walmart Global Tech India</div>
+        <div class="timeline-role">Senior Product Manager - International CRM</div>
+        <div class="timeline-period">Aug 2025 – Jun 2026 · Bangalore</div>
+        <ul class="timeline-highlights">
+          <li>Led end-to-end AI/ML CRM automation strategy for Walmart US, Sam's Club & 3 international markets - integrating third-party LLM tools & internal GenAI models for 50% faster campaign targeting</li>
+          <li>AI-driven segment auto-creation platform cutting setup TAT by 95%, self-serve for 200+ marketers</li>
+          <li>Led cross-functional team of 12 to automate segmentation beyond RFM via DS model, +2.5% CLTV across 10Mn+ customers</li>
+          <li>GenAI-powered creative generation cut production time 40%, improved CTR across ~400Mn+ customer base</li>
+          <li>AI chatbot for campaign intelligence, tracking at $7.5M / Year in GMV</li>
+          <li>Built GC360, a full-stack CRM platform for Chile, zero to production - $5M/year GMV</li>
+          <li>One-click auto-predicted basket feature in Chile - 18.7% app GMV lift, 22% repeat purchase improvement</li>
+          <li>Mentored junior PMs across the India CRM pod, from roadmap framing to stakeholder navigation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">💊</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Walmart Global Tech India</div>
+        <div class="timeline-role">Senior Product Manager - Online Pet Prescriptions (PetRx)</div>
+        <div class="timeline-period">Jun 2024 – Jul 2025 · Bangalore</div>
+        <ul class="timeline-highlights">
+          <li>Built Walmart's in-house pharmacy authorization platform (BE + UI) from zero</li>
+          <li>Launched PetRx on Walmart e-commerce for new fills and refills at scale</li>
+          <li>Introduced E-Transcription to pharmacy, cutting manual work 70% and processing errors 35%</li>
+          <li>Drove UX strategy via A/B testing - 23% faster approvals, 15% fewer prescription cancellations</li>
+          <li>Built real-time KPI analytics dashboard, delivering NPS +12pts and data-driven prioritization</li>
+          <li>$100M+ GMV platform, 20% YoY growth</li>
+          <li>Mentored and onboarded junior PMs joining the pharmacy platform team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">🏪</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Walmart Global Tech India</div>
+        <div class="timeline-role">Product Manager III - Marketplace Promise & Sourcing</div>
+        <div class="timeline-period">Mar 2022 – May 2024 · Bangalore</div>
+        <ul class="timeline-highlights">
+          <li>ML-based promise engine, closing 50% of actual-to-promise SLA gap for a 3.5% GMV lift across US, CA, MX</li>
+          <li>Anomaly detection for shipping prices, delisting 613K+ offers and protecting $30M GMV</li>
+          <li>Weekend & Next-Day delivery live for 75K+ sellers - $20M incremental annualized GMV, 7bps conversion gain</li>
+          <li>Unified 1P/3P promise logic & simplified shipping settings across three countries - 10% GMV uplift</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">📦</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Flipkart</div>
+        <div class="timeline-role">Category & Brand Manager (Air Conditioners + Small Appliances)</div>
+        <div class="timeline-period">Jun 2020 – Feb 2022 · Bangalore</div>
+        <ul class="timeline-highlights">
+          <li>INR 2000+ Cr category P&L with 50% YoY bottom line growth; people-managed 7 analysts & contractors</li>
+          <li>4 private-label premium appliances launched, contributing ₹500 Cr in revenue</li>
+          <li>ML-driven dynamic pricing & personalization framework - 8% conversion lift</li>
+          <li>Geo-SKU selection algorithm via supply-demand density mapping - 10% OOS reduction</li>
+          <li>Seller prediction model cut contact volume by 18%, won the Aha Award</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot">⚙️</div>
+      <div class="timeline-content">
+        <div class="timeline-company">Applied Materials</div>
+        <div class="timeline-role">Product Line Manager & Mechanical Design Engineer</div>
+        <div class="timeline-period">Jul 2014 – May 2018 · Bangalore · USA · Singapore</div>
+        <ul class="timeline-highlights">
+          <li>Delivered $100M+ revenue via Intel & TSMC engagement</li>
+          <li>Filed US Design Patent (Magnetic Configuration for Semiconductor Tooling)</li>
+          <li>Reduced tool cycle time 7% through design enhancements, saving $5M annually</li>
+          <li>Global client delivery across India, US, and Singapore</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CREDENTIALS ─── -->
+<section id="credentials">
+  <div class="section-label">Education & Achievements</div>
+  <div class="divider"></div>
+  <h2 class="section-title">Credentials</h2>
+  <p class="section-sub">Where I studied, what got recognized, and a few things I'm glad I did along the way.</p>
+
+  <div class="creds-grid">
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">🎓</div>
+      <div class="cred-title">MBA (PGP), Indian Institute of Management Bangalore</div>
+      <div class="cred-subtitle">2-year flagship PGP program. CAT 99.68 percentile (Quant: 99.81). Admitted to IIM A, B, C & L; chose Bangalore. Placement Coordinator for 3 batches, 1200+ students, 125+ organisations.</div>
+      <span class="cred-tag">IIM Bangalore</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">🔬</div>
+      <div class="cred-title">B.Tech Mechanical Engineering, NIT Warangal</div>
+      <div class="cred-subtitle">Director Merit Scholar for 3 of 4 years, finishing in the top 4 of a department of 120+ students and topping it outright in one year. Took advanced courses alongside PhD and M.Tech cohorts.</div>
+      <span class="cred-tag">Director Merit Scholar</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">📜</div>
+      <div class="cred-title">US Design Patent Holder</div>
+      <div class="cred-subtitle">Filed patent for Physical Vapor Deposition Chamber with Static Magnet Assembly (US 15/706,129) at Applied Materials.</div>
+      <span class="cred-tag">US Patent</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">✍️</div>
+      <div class="cred-title">White Paper: Ideal Segmentation Beyond RFM</div>
+      <div class="cred-subtitle">Wrote up my thinking on why standard RFM models leave value on the table. Grounded in the segmentation work I did for Walmart's international markets.</div>
+      <span class="cred-tag">Published Work</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">🏆</div>
+      <div class="cred-title">Aha Award, Flipkart (2020)</div>
+      <div class="cred-subtitle">Recognised for 18% seller contact reduction via behavioural prediction model, converting reactive support into proactive resolution.</div>
+      <span class="cred-tag">Award</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">📈</div>
+      <div class="cred-title">Promoted to Senior PM, Walmart (2024)</div>
+      <div class="cred-subtitle">Recognized for cross-functional leadership and AI product innovation. The ML promise and sourcing engine work drove measurable GMV impact across three markets, and I was handed ownership of the pharmacy platform next: a 0-to-1 build with no existing system to inherit.</div>
+      <span class="cred-tag">Promotion</span>
+    </div>
+
+    <div class="cred-card reveal">
+      <div class="cred-icon">🚀</div>
+      <div class="cred-title">Lead Product Manager, Nike (2026)</div>
+      <div class="cred-subtitle">Hired into a product leadership role in Nike's Supply Chain org, owning Controlled Allocation and Dynamic Market Allocation with deep ML expertise across six global regions.</div>
+      <span class="cred-tag">Leadership Hire</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }}
+</style>
 
 <!-- ─── CONTACT ─── -->
 <section id="contact">
   <div class="contact-inner">
     <div class="section-label" style="text-align:center;">Let's Connect</div>
     <div class="divider" style="margin: 0.6rem auto 0.75rem;"></div>
-    <h2 class="section-title reveal">I am open to Product Manager and Technical Program Manager roles in supply chain, logistics, and data platforms.</h2>
+    <h2 class="section-title reveal">Open to Principal, Group PM & Director Roles</h2>
     <p class="contact-tagline reveal">
-      If you're looking for a Product Manager who brings strong product sense, a customer-first mindset, and the ability to turn complex user problems into meaningful product experiences - someone eager to take ownership, learn quickly, and drive measurable impact through cross-functional collaboration - I'd love to have that conversation.
+      If you're building a team that needs product leadership grounded in machine learning and systems thinking - someone who can set strategy, mentor other PMs, and drive org-level alignment at scale - I'd love to have that conversation.
     </p>
     <div class="contact-links reveal">
-      <a href="https://www.linkedin.com/in/sandeep-kumar-nayak-0ba865117/" target="_blank" rel="noopener" class="contact-link linkedin">
+      <a href="https://www.linkedin.com/in/sirisha-behara" target="_blank" rel="noopener" class="contact-link linkedin">
         <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
         Connect on LinkedIn
       </a>
-      <a href="mailto:sandeepnayak92@gmail.com" class="contact-link email">
+      <a href="mailto:beharasirisha2009@gmail.com" class="contact-link email">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         beharasirisha2009@gmail.com
       </a>
@@ -138,15 +1358,69 @@
     <div class="global-exposure reveal">
       <p><strong>Global Experience Across</strong></p>
       <div class="flag-row">
+        <span class="flag-pill">🇮🇳 India</span>
         <span class="flag-pill">🇺🇸 United States</span>
+        <span class="flag-pill">EMEA</span>
         <span class="flag-pill">🇦🇺 Australia</span>
+        <span class="flag-pill">🇳🇿 New Zealand</span>
+        <span class="flag-pill">🇿🇦 South Africa</span>
+        <span class="flag-pill">🇨🇳 China</span>
         <span class="flag-pill">🇨🇦 Canada</span>
         <span class="flag-pill">🇲🇽 Mexico</span>
+        <span class="flag-pill">🇨🇱 Chile</span>
+        <span class="flag-pill">🇸🇬 Singapore</span>
       </div>
     </div>
   </div>
 </section>
 
-<footer>Sandeep Kumar Nayak, Associate Product Manager &middot; sandeepnayak92@gmail.com</footer>
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>Sirisha Behara &nbsp;·&nbsp; Lead Product Manager, Nike &nbsp;·&nbsp;
+  <a href="mailto:beharasirisha2009@gmail.com">beharasirisha2009@gmail.com</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/sirisha-behara" target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger cards in a grid
+        const siblings = [...entry.target.parentElement.children].filter(el => el.classList.contains('reveal'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('visible'), idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  // Mobile nav toggle (simple)
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    links.style.cssText = isOpen
+      ? ''
+      : 'display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:rgba(10,25,47,0.98);padding:1.5rem 6%;gap:1.2rem;backdrop-filter:blur(12px);border-bottom:1px solid rgba(100,255,218,0.08);z-index:99;';
+  }
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      const links = document.querySelector('.nav-links');
+      links.style.cssText = '';
+    });
+  });
+</script>
+
 </body>
 </html>
